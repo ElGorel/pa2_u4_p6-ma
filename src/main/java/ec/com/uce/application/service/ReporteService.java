@@ -6,9 +6,8 @@ import ec.com.uce.Infraestructure.repository.ReporteRepositoryImpl;
 import ec.com.uce.domain.model.Reporte;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
-import jakarta.transaction.Transactional;
 
-@Transactional
+//@Transactional
 @ApplicationScoped
 public class ReporteService {
 
@@ -16,8 +15,8 @@ public class ReporteService {
     private ReporteRepositoryImpl reporteRepositoryImpl;
 
     public List<Reporte> buscartodos(){
-        return (List<Reporte>) this.reporteRepositoryImpl.findAll();
-    }
+        return (List<Reporte>) this.reporteRepositoryImpl.findAll().list();
+    }  
 
 
     public Reporte buscarporId(Integer id){
