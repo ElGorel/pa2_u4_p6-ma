@@ -1,0 +1,23 @@
+package ec.com.uce.application.service;
+
+import jakarta.enterprise.context.ApplicationScoped;
+import jakarta.transaction.Transactional;
+
+@ApplicationScoped
+@Transactional
+public class AuditoriaService {
+
+
+    public void guardar(String auditoria){
+        System.out.println("ID" + Thread.currentThread().threadId());
+        try {
+            Thread.sleep(2000);
+        } catch (InterruptedException ex) {
+            System.getLogger(AuditoriaService.class.getName()).log(System.Logger.Level.ERROR, (String) null, ex);
+        }
+        System.out.println("Se registra la auditoria");
+    }
+
+
+
+}
